@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentJob - Microjobs étudiants</title>
+    <style>
+
+/* ============================================================ */
+/* ========================= RESET =========================== */
+/* ============================================================ */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ============================================================ */
+/* ====================== VARIABLES ========================== */
+/* ============================================================ */
+:root {
+    --primary:        hsl(218, 79%, 45%);
+    --primary-dark:   hsl(218, 79%, 35%);
+    --primary-light:  hsl(218, 79%, 94%);
+    --primary-text:   hsl(218, 79%, 30%);
+
+    --bg:             #ffffff;
+    --bg-soft:        hsl(220, 20%, 97%);
+    --bg-muted:       hsl(220, 15%, 93%);
+
+    --text:           #1a1a2e;
+    --text-muted:     #6b7280;
+    --text-light:     #9ca3af;
+
+    --border:         #e5e7eb;
+    --radius-sm:      8px;
+    --radius-md:      12px;
+    --radius-lg:      20px;
+    --radius-pill:    999px;
+
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+}
+
+/* ============================================================ */
+/* ====================== BASE =============================== */
+/* ============================================================ */
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.5;
+}
+
+/* ============================================================ */
+/* ==================== CONTAINER ============================ */
+/* ============================================================ */
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    padding: 1rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+@media (min-width: 640px)  { .container { padding: 1.5rem; } }
+@media (min-width: 1024px) { .container { padding: 2rem 3rem; } }
+
+/* ============================================================ */
+/* ====================== HEADER ============================= */
+/* ============================================================ */
+.container__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+}
+
+/* Logo */
+.platform__logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.logo__icon {
+    width: 36px;
+    height: 36px;
+    background: var(--primary);
+    color: white;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.logo__text {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+/* Nav actions */
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.toggle__icon {
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+/* ============================================================ */
+/* ====================== BUTTONS ============================ */
+/* ============================================================ */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0.55em 1.2em;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid transparent;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.btn-sinscrire {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+.btn-sinscrire:hover {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-post {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+    width: 100%;
+    padding: 0.6em 1em;
+}
+.btn-post:hover {
+    background: var(--primary-dark);
+}
+
+.btn__create-account {
+    background: white;
+    color: var(--primary);
+    border-color: white;
+    font-size: 15px;
+    padding: 0.75em 2em;
+    font-weight: 600;
+}
+.btn__create-account:hover {
+    background: var(--primary-light);
+    border-color: var(--primary-light);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+/* ============================================================ */
+/* =================== MAIN LAYOUT =========================== */
+/* ============================================================ */
+.container__main {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+/* ============================================================ */
+/* ================== PRESENTATION =========================== */
+/* ============================================================ */
+.container__presentation {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 620px;
+}
+
+.presentation__tagline {
+    display: inline-flex;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary-text);
+    background: var(--primary-light);
+    border-radius: var(--radius-pill);
+    padding: 4px 12px;
+    width: fit-content;
+    letter-spacing: 0.01em;
+}
+
+.presentation__title {
+    font-size: clamp(1.9rem, 5vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--text);
+    letter-spacing: -0.02em;
+}
+
+.highlight {
+    background: linear-gradient(90deg, hsl(218, 79%, 45%), hsl(185, 79%, 40%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.presentation__description {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.65;
+    max-width: 520px;
+}
+
+/* CTA buttons */
+.presentation__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 0.25rem;
+}
+
+.presentation__primary-button {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+    font-size: 14px;
+    padding: 0.65em 1.4em;
+}
+.presentation__primary-button:hover {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.presentation__secondary-button {
+    background: white;
+    color: var(--text);
+    border-color: var(--border);
+    font-size: 14px;
+    padding: 0.65em 1.4em;
+}
+.presentation__secondary-button:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Icônes SVG dans les boutons */
+.presentation__primary-button::before,
+.presentation__secondary-button::before {
+    content: "";
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background: currentColor;
+    vertical-align: middle;
+    margin-right: 2px;
+    flex-shrink: 0;
+}
+.presentation__primary-button::before {
+    -webkit-mask: url("search.svg") no-repeat center / contain;
+    mask: url("search.svg") no-repeat center / contain;
+}
+.presentation__secondary-button::before {
+    -webkit-mask: url("plus.svg") no-repeat center / contain;
+    mask: url("plus.svg") no-repeat center / contain;
+}
+
+/* Social proof */
+.presentation__social-proofs {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 0.25rem;
+}
+
+.social-proofs {
+    display: flex;
+}
+
+.circle-proof {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+    margin-left: -10px;
+}
+.circle-proof:first-child { margin-left: 0; }
+
+.proof1 { background: #5C6BC0; }
+.proof2 { background: #26A69A; }
+.proof3 { background: #EF5350; }
+.proof4 { background: #8B8BB8; }
+.proof5 { background: #F1BF26; }
+
+.social-proofs-rn {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.ratings { font-size: 11px; }
+.number  { font-size: 13px; font-weight: 600; color: var(--text); }
+
+/* ============================================================ */
+/* ================== MISSIONS RECENTES ====================== */
+/* ============================================================ */
+.missions__recentes {
+    background: var(--bg-soft);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.missions__recentes-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.missions__recentes-header h2 {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.missions {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+}
+
+/* Carte mission */
+.mission {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    transition: box-shadow 0.18s, transform 0.18s;
+}
+.mission:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.mission__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header__status {
+    font-size: 11px;
+    font-weight: 600;
+    color: #166534;
+    background: #dcfce7;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+}
+
+.header__ago {
+    font-size: 14px;
+}
+
+/* Détails */
+.mission__details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.details__title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+}
+
+.details__description {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+/* Tags */
+.details__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tag {
+    font-size: 11px;
+    font-weight: 500;
+    background: var(--primary-light);
+    color: var(--primary-text);
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+}
+
+/* Meta */
+.mission__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    background: var(--bg-muted);
+    padding: 3px 8px;
+    border-radius: var(--radius-sm);
+}
+
+/* Profil employeur */
+.employer__profil {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border);
+}
+
+.profil__icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.profil__name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.profil__seniority {
+    font-size: 11px;
+    color: var(--text-light);
+}
+
+/* Footer de carte */
+.mission__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border);
+}
+
+.remuneration__title {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.remuneration__price {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+/* ============================================================ */
+/* ====================== ABOUT ============================== */
+/* ============================================================ */
+.about {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.about__header {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.about__header__title {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.about-highlight {
+    color: var(--primary);
+}
+
+.about__header__description {
+    font-size: 15px;
+    color: var(--text-muted);
+}
+
+.about__cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.about__card {
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    text-align: center;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    transition: box-shadow 0.18s, transform 0.18s;
+}
+.about__card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.about__card-icon {
+    font-size: 2rem;
+    margin-bottom: 0.25rem;
+}
+.about__card-icon img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.about__card-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.about__card-description {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+/* ============================================================ */
+/* ================== ACTIVES CARDS ========================== */
+/* ============================================================ */
+.actives__cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 1rem;
+    background: var(--primary);
+    color: white;
+    padding: 2rem 1.5rem;
+    border-radius: var(--radius-lg);
+    text-align: center;
+}
+
+.actives__cards > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.actives__cards img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+.actives__cards strong {
+    font-size: clamp(1.2rem, 3vw, 1.6rem);
+    font-weight: 700;
+}
+
+.actives__cards p {
+    font-size: 12px;
+    opacity: 0.85;
+}
+
+/* ============================================================ */
+/* ================= CREATE ACCOUNT ========================== */
+/* ============================================================ */
+.create-account__title {
+    background: linear-gradient(135deg, hsl(218, 79%, 45%), hsl(200, 80%, 40%));
+    color: white;
+    border-radius: var(--radius-lg);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.create-account__title h2 {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.create-account__description {
+    font-size: 15px;
+    opacity: 0.9;
+    max-width: 440px;
+    line-height: 1.6;
+}
+
+/* ============================================================ */
+/* ==================== MAIN FOOTER ========================== */
+/* ============================================================ */
+.main__footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+}
+
+.main__footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+}
+
+.main__footer nav a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 13px;
+    transition: color 0.2s;
+}
+.main__footer nav a:hover {
+    color: var(--primary);
+}
+
+/* ============================================================ */
+/* ==================== FOOTER =============================== */
+/* ============================================================ */
+.container__footer {
+    text-align: center;
+    padding: 1rem 0 0.5rem;
+    font-size: 13px;
+    color: var(--text-light);
+    border-top: 1px solid var(--border);
+}
+
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <header class="container__header">
+            <div class="platform__logo">
+                <div class="logo__icon">SJ</div>
+                <p class="logo__text">StudentJob</p>
+            </div>
+            <div class="actions">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="toggle__icon">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <path d="M4 20h16"/><path d="M4 12h16"/><path d="M4 4h16"/>
+                </svg>
+                <button class="btn btn-sinscrire">S'inscrire</button>
+            </div>
+        </header>
+
+        <main class="container__main">
+
+            <!-- ===== HERO ===== -->
+            <div class="container__presentation">
+                <p class="presentation__tagline">La plateforme de microjobs pour étudiants</p>
+                <h1 class="presentation__title">Gagnez de l'argent.<br>Développez vos <span class="highlight">compétences.</span></h1>
+                <p class="presentation__description">Trouvez des microjobs adaptés à votre emploi du temps et vos compétences. Des missions flexibles, près de chez vous ou à distance.</p>
+                <div class="presentation__actions">
+                    <button class="btn presentation__primary-button">Trouver un job</button>
+                    <button class="btn presentation__secondary-button">Proposer un job</button>
+                </div>
+                <div class="presentation__social-proofs">
+                    <div class="social-proofs">
+                        <div class="circle-proof proof1">T</div>
+                        <div class="circle-proof proof2">M</div>
+                        <div class="circle-proof proof3">A</div>
+                        <div class="circle-proof proof4">L</div>
+                        <div class="circle-proof proof5">R</div>
+                    </div>
+                    <div class="social-proofs-rn">
+                        <p class="ratings">⭐⭐⭐⭐⭐</p>
+                        <p class="number">+10 000 étudiants actifs</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== MISSIONS RÉCENTES ===== -->
+            <div class="missions__recentes">
+                <div class="missions__recentes-header">
+                    <h2>Posts récents</h2>
+                </div>
+                <div class="missions">
+
+                    <!-- Carte 1 -->
+                    <div class="mission">
+                        <div class="mission__header">
+                            <div class="header__status"><span>Publié récemment</span></div>
+                            <div class="header__ago"><span>🏷️</span></div>
+                        </div>
+                        <div class="mission__details">
+                            <h3 class="details__title">Aide pour la saisie de données</h3>
+                            <p class="details__description">Saisie de données à partir de PDF vers Excel (~200 lignes).</p>
+                            <div class="details__tags">
+                                <div class="tag"><span>Saisie</span></div>
+                                <div class="tag"><span>Excel</span></div>
+                                <div class="tag"><span>Débutant</span></div>
+                            </div>
+                            <div class="mission__meta">
+                                <span class="meta">⏱ 2-5h</span>
+                                <span class="meta">📊 Débutant</span>
+                                <span class="meta">👨‍🎓 5 candidats</span>
+                            </div>
+                            <div class="employer__profil">
+                                <div class="profil__icon">M</div>
+                                <div class="profil__description">
+                                    <h4 class="profil__name">Marie L.</h4>
+                                    <p class="profil__seniority">Membre depuis 2023</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mission__footer">
+                            <div class="remuneration">
+                                <p class="remuneration__title">Rémunération</p>
+                                <strong class="remuneration__price">15$</strong>
+                            </div>
+                            <button class="btn btn-post">Postuler</button>
+                        </div>
+                    </div>
+
+                    <!-- Carte 2 -->
+                    <div class="mission">
+                        <div class="mission__header">
+                            <div class="header__status"><span>Publié récemment</span></div>
+                            <div class="header__ago"><span>🏷️</span></div>
+                        </div>
+                        <div class="mission__details">
+                            <h3 class="details__title">Création de visuels Instagram</h3>
+                            <p class="details__description">Création de 10 visuels pour un compte lifestyle. Charte graphique fournie.</p>
+                            <div class="details__tags">
+                                <div class="tag"><span>Design</span></div>
+                                <div class="tag"><span>Canva</span></div>
+                                <div class="tag"><span>Réseaux sociaux</span></div>
+                            </div>
+                            <div class="mission__meta">
+                                <span class="meta">⏱ 3-6h</span>
+                                <span class="meta">🎨 Intermédiaire</span>
+                                <span class="meta">👨‍🎓 8 candidats</span>
+                            </div>
+                            <div class="employer__profil">
+                                <div class="profil__icon" style="background:#26A69A;">T</div>
+                                <div class="profil__description">
+                                    <h4 class="profil__name">Thomas R.</h4>
+                                    <p class="profil__seniority">Membre depuis 2022</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mission__footer">
+                            <div class="remuneration">
+                                <p class="remuneration__title">Rémunération</p>
+                                <strong class="remuneration__price">40$</strong>
+                            </div>
+                            <button class="btn btn-post">Postuler</button>
+                        </div>
+                    </div>
+
+                    <!-- Carte 3 -->
+                    <div class="mission">
+                        <div class="mission__header">
+                            <div class="header__status"><span>Publié récemment</span></div>
+                            <div class="header__ago"><span>🏷️</span></div>
+                        </div>
+                        <div class="mission__details">
+                            <h3 class="details__title">Recherche documentaire IA & Santé</h3>
+                            <p class="details__description">Synthèse de 5 sources sur l'intelligence artificielle en santé. ~3h de travail.</p>
+                            <div class="details__tags">
+                                <div class="tag"><span>Recherche</span></div>
+                                <div class="tag"><span>Rédaction</span></div>
+                                <div class="tag"><span>IA</span></div>
+                            </div>
+                            <div class="mission__meta">
+                                <span class="meta">⏱ 2-4h</span>
+                                <span class="meta">📝 Débutant</span>
+                                <span class="meta">👨‍🎓 3 candidats</span>
+                            </div>
+                            <div class="employer__profil">
+                                <div class="profil__icon" style="background:#EF5350;">S</div>
+                                <div class="profil__description">
+                                    <h4 class="profil__name">Sophie M.</h4>
+                                    <p class="profil__seniority">Membre depuis 2024</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mission__footer">
+                            <div class="remuneration">
+                                <p class="remuneration__title">Rémunération</p>
+                                <strong class="remuneration__price">25$</strong>
+                            </div>
+                            <button class="btn btn-post">Postuler</button>
+                        </div>
+                    </div>
+
+                    <!-- Carte 4 -->
+                    <div class="mission">
+                        <div class="mission__header">
+                            <div class="header__status"><span>Publié récemment</span></div>
+                            <div class="header__ago"><span>🏷️</span></div>
+                        </div>
+                        <div class="mission__details">
+                            <h3 class="details__title">Traduction EN → FR (document technique)</h3>
+                            <p class="details__description">Traduction d'un document technique de 8 pages anglais vers français.</p>
+                            <div class="details__tags">
+                                <div class="tag"><span>Traduction</span></div>
+                                <div class="tag"><span>Anglais</span></div>
+                                <div class="tag"><span>Rédaction</span></div>
+                            </div>
+                            <div class="mission__meta">
+                                <span class="meta">⏱ 4-6h</span>
+                                <span class="meta">📄 Intermédiaire</span>
+                                <span class="meta">👨‍🎓 2 candidats</span>
+                            </div>
+                            <div class="employer__profil">
+                                <div class="profil__icon" style="background:#F1BF26; color:#1a1a2e;">L</div>
+                                <div class="profil__description">
+                                    <h4 class="profil__name">Lucas B.</h4>
+                                    <p class="profil__seniority">Membre depuis 2021</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mission__footer">
+                            <div class="remuneration">
+                                <p class="remuneration__title">Rémunération</p>
+                                <strong class="remuneration__price">35$</strong>
+                            </div>
+                            <button class="btn btn-post">Postuler</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ===== ABOUT ===== -->
+            <section class="about">
+                <div class="about__header">
+                    <h3 class="about__header__title">Pourquoi choisir <span class="about-highlight">StudentJob</span> ?</h3>
+                    <p class="about__header__description">Tout ce dont tu as besoin pour réussir tes missions</p>
+                </div>
+                <div class="about__cards">
+                    <div class="about__card">
+                        <div class="about__card-icon">⏰</div>
+                        <p class="about__card-title">Flexible</p>
+                        <p class="about__card-description">Travaillez quand vous voulez, où vous voulez.</p>
+                    </div>
+                    <div class="about__card">
+                        <div class="about__card-icon">🔒</div>
+                        <p class="about__card-title">Paiements sécurisés</p>
+                        <p class="about__card-description">Paiement garanti pour chaque mission complétée.</p>
+                    </div>
+                    <div class="about__card">
+                        <div class="about__card-icon">🚀</div>
+                        <p class="about__card-title">Développez-vous</p>
+                        <p class="about__card-description">Gagnez en expérience et boostez votre CV.</p>
+                    </div>
+                    <div class="about__card">
+                        <div class="about__card-icon">🤝</div>
+                        <p class="about__card-title">Communauté</p>
+                        <p class="about__card-description">Rejoignez des milliers d'étudiants motivés.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== STATS ===== -->
+            <section class="actives__cards">
+                <div>
+                    <span style="font-size:2rem;">🎓</span>
+                    <strong>10 000+</strong>
+                    <p>Étudiants actifs</p>
+                </div>
+                <div>
+                    <span style="font-size:2rem;">💼</span>
+                    <strong>5 000+</strong>
+                    <p>Missions publiées</p>
+                </div>
+                <div>
+                    <span style="font-size:2rem;">⭐</span>
+                    <strong>4.8/5</strong>
+                    <p>Note moyenne</p>
+                </div>
+                <div>
+                    <span style="font-size:2rem;">💰</span>
+                    <strong>250 000$</strong>
+                    <p>Gagnés par nos étudiants</p>
+                </div>
+            </section>
+
+            <!-- ===== CTA ===== -->
+            <section class="create-account__title">
+                <h2>Prêt à commencer ?</h2>
+                <p class="create-account__description">
+                    Rejoins des milliers d'étudiants qui gagnent de l'argent en développant leurs compétences.
+                </p>
+                <button class="btn btn__create-account">Créer mon compte gratuitement</button>
+            </section>
+
+            <!-- ===== FOOTER NAV ===== -->
+            <section class="main__footer">
+                <div class="platform__logo">
+                    <div class="logo__icon">SJ</div>
+                    <p class="logo__text">StudentJob</p>
+                </div>
+                <nav>
+                    <a href="#">Trouver un job</a>
+                    <a href="#">Proposer un job</a>
+                    <a href="#">Comment ça marche</a>
+                    <a href="#">À propos</a>
+                    <a href="#">Mentions légales</a>
+                    <a href="#">CGU</a>
+                </nav>
+            </section>
+
+        </main>
+
+        <!-- ===== FOOTER ===== -->
+        <footer class="container__footer">
+            <p>© 2026 StudentJob — Tous droits réservés</p>
+        </footer>
+
+    </div>
+</body>
+</html>
